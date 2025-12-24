@@ -1,0 +1,57 @@
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# Node modules (если будет использоваться)
+node_modules/
+package-lock.json
+yarn.lock
+
+# GitHub (раскомментируйте, если не используете GitHub Actions)
+# .github/
+
+# Временные файлы проекта
+*.bak
+*.backup
+*~
+
+# Системные файлы Windows
+desktop.ini
+$RECYCLE.BIN/
+
+# Системные файлы macOS
+.AppleDouble
+.LSOverride
+
+# Файлы редакторов
+*.sublime-project
+*.sublime-workspace
+*.code-workspace
+

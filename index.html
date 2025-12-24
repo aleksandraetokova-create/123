@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Интернет-магазин электроники - лучшие цены на смартфоны, ноутбуки, планшеты и аксессуары">
+    <title>TechZone - Интернет-магазин электроники</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&family=Righteous&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background Elements -->
+    <div class="animated-background">
+        <div class="floating-circle circle-1"></div>
+        <div class="floating-circle circle-2"></div>
+        <div class="floating-circle circle-3"></div>
+        <div class="floating-circle circle-4"></div>
+        <div class="animated-line line-1"></div>
+        <div class="animated-line line-2"></div>
+        <div class="animated-line line-3"></div>
+        <div class="stars-container"></div>
+    </div>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="header__logo">
+                    <a href="index.html" class="logo">
+                        <span class="logo__text">TechZone</span>
+                    </a>
+                </div>
+                <nav class="header__nav">
+                    <ul class="nav__list">
+                        <li class="nav__item"><a href="index.html" class="nav__link nav__link--active">Главная</a></li>
+                        <li class="nav__item"><a href="gallery.html" class="nav__link">Каталог</a></li>
+                        <li class="nav__item"><a href="product.html" class="nav__link">Товары</a></li>
+                        <li class="nav__item"><a href="order.html" class="nav__link">Заказ</a></li>
+                    </ul>
+                </nav>
+                <button class="header__cart" aria-label="Корзина">
+                    <span class="cart__icon">🛒</span>
+                    <span class="cart__count">0</span>
+                </button>
+                <button class="header__menu-toggle" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero__content">
+                <h1 class="hero__title">Новейшие технологии в ваших руках</h1>
+                <p class="hero__subtitle">Широкий ассортимент электроники по лучшим ценам</p>
+                <a href="gallery.html" class="btn btn--primary">Смотреть каталог</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products">
+        <div class="container">
+            <h2 class="section__title">Популярные товары</h2>
+            <div class="products__grid">
+                <article class="product-card" data-product-id="4" data-product-name="Наушники JBL T450BT" data-product-price="3490" data-product-image="images/gallery/jbl-t450bt.png">
+                    <a href="product.html?id=4" class="product-card__link">
+                        <div class="product-card__image">
+                            <img src="images/gallery/jbl-t450bt.png" alt="Наушники" loading="lazy">
+                        </div>
+                        <div class="product-card__content">
+                            <h3 class="product-card__title">Наушники JBL T450BT</h3>
+                            <p class="product-card__description">Качественный звук без проводов</p>
+                            <div class="product-card__footer">
+                                <span class="product-card__price">3 490 ₽</span>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="btn btn--secondary product-card__cart-btn">В корзину</button>
+                </article>
+
+                <article class="product-card" data-product-id="2" data-product-name="Apple MacBook Air 13" data-product-price="118890" data-product-image="images/gallery/apple-mac-book-air.png">
+                    <a href="product.html?id=2" class="product-card__link">
+                        <div class="product-card__image">
+                            <img src="images/gallery/apple-mac-book-air.png" alt="Ноутбук" loading="lazy">
+                        </div>
+                        <div class="product-card__content">
+                            <h3 class="product-card__title">Apple MacBook Air 13</h3>
+                            <p class="product-card__description">Высокая производительность для работы и игр</p>
+                            <div class="product-card__footer">
+                                <span class="product-card__price">118 890 ₽</span>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="btn btn--secondary product-card__cart-btn">В корзину</button>
+                </article>
+
+                <article class="product-card" data-product-id="5" data-product-name="Смартфон Samsung Galaxy S25 Ultra" data-product-price="124990" data-product-image="images/gallery/samsung-galaxy-s25-ultra.png">
+                    <a href="product.html?id=5" class="product-card__link">
+                        <div class="product-card__image">
+                            <img src="images/gallery/samsung-galaxy-s25-ultra.png" alt="Смартфон Samsung" loading="lazy">
+                        </div>
+                        <div class="product-card__content">
+                            <h3 class="product-card__title">Смартфон Samsung Galaxy S25 Ultra</h3>
+                            <p class="product-card__description">Флагманский смартфон с камерой 200 МП и стилусом</p>
+                            <div class="product-card__footer">
+                                <span class="product-card__price">124 990 ₽</span>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="btn btn--secondary product-card__cart-btn">В корзину</button>
+                </article>
+
+                <article class="product-card" data-product-id="3" data-product-name="Планшет Samsung Galaxy Tab S10 Ultra" data-product-price="81290" data-product-image="images/gallery/samsung-galaxy-tab-s10-ultra.png">
+                    <a href="product.html?id=3" class="product-card__link">
+                        <div class="product-card__image">
+                            <img src="images/gallery/samsung-galaxy-tab-s10-ultra.png" alt="Планшет" loading="lazy">
+                        </div>
+                        <div class="product-card__content">
+                            <h3 class="product-card__title">Планшет Samsung Galaxy Tab S10 Ultra</h3>
+                            <p class="product-card__description">Легкий и компактный для работы и развлечений</p>
+                            <div class="product-card__footer">
+                                <span class="product-card__price">81 290 ₽</span>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="btn btn--secondary product-card__cart-btn">В корзину</button>
+                </article>
+
+                <article class="product-card" data-product-id="1" data-product-name="Смартфон Apple iPhone 17 Pro Max" data-product-price="176999" data-product-image="images/gallery/apple-iphone-17-pro-max.png">
+                    <a href="product.html?id=1" class="product-card__link">
+                        <div class="product-card__image">
+                            <img src="images/gallery/apple-iphone-17-pro-max.png" alt="Смартфон" loading="lazy">
+                        </div>
+                        <div class="product-card__content">
+                            <h3 class="product-card__title">Смартфон Apple iPhone 17 Pro Max</h3>
+                            <p class="product-card__description">Мощный процессор, отличная камера, долгая батарея</p>
+                            <div class="product-card__footer">
+                                <span class="product-card__price">176 999 ₽</span>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="btn btn--secondary product-card__cart-btn">В корзину</button>
+                </article>
+
+                <article class="product-card" data-product-id="6" data-product-name="Ноутбук ASUS ROG Strix G16" data-product-price="89990" data-product-image="images/gallery/asus.png">
+                    <a href="product.html?id=6" class="product-card__link">
+                        <div class="product-card__image">
+                            <img src="images/gallery/asus.png" alt="Ноутбук ASUS" loading="lazy">
+                        </div>
+                        <div class="product-card__content">
+                            <h3 class="product-card__title">Ноутбук ASUS ROG Strix G16</h3>
+                            <p class="product-card__description">Игровой ноутбук с RTX 4060 и экраном 165Hz</p>
+                            <div class="product-card__footer">
+                                <span class="product-card__price">89 990 ₽</span>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="btn btn--secondary product-card__cart-btn">В корзину</button>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="features__grid">
+                <div class="feature">
+                    <div class="feature__icon">🚚</div>
+                    <h3 class="feature__title">Быстрая доставка</h3>
+                    <p class="feature__description">Доставка по всей России за 1-3 дня</p>
+                </div>
+                <div class="feature">
+                    <div class="feature__icon">🛡️</div>
+                    <h3 class="feature__title">Гарантия качества</h3>
+                    <p class="feature__description">Официальная гарантия на все товары</p>
+                </div>
+                <div class="feature">
+                    <div class="feature__icon">💳</div>
+                    <h3 class="feature__title">Удобная оплата</h3>
+                    <p class="feature__description">Наличные, карты, рассрочка</p>
+                </div>
+                <div class="feature">
+                    <div class="feature__icon">📞</div>
+                    <h3 class="feature__title">Поддержка 24/7</h3>
+                    <p class="feature__description">Всегда готовы помочь</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h3 class="footer__title">О магазине</h3>
+                    <p class="footer__text">TechZone - ваш надежный партнер в мире электроники с 2012 года.</p>
+                </div>
+                <div class="footer__section">
+                    <h3 class="footer__title">Контакты</h3>
+                    <p class="footer__text">Телефон: +7 (495) 987-65-43</p>
+                    <p class="footer__text">Email: info@techzone.ru</p>
+                </div>
+                <div class="footer__section">
+                    <h3 class="footer__title">Полезные ссылки</h3>
+                    <ul class="footer__links">
+                        <li><a href="#" class="footer__link">Доставка и оплата</a></li>
+                        <li><a href="#" class="footer__link">Гарантия</a></li>
+                        <li><a href="#" class="footer__link">Возврат товара</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p class="footer__copyright">&copy; 2025 TechZone. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-modal__overlay"></div>
+        <div class="cart-modal__content">
+            <div class="cart-modal__header">
+                <h2 class="cart-modal__title">Корзина</h2>
+                <button class="cart-modal__close" aria-label="Закрыть">&times;</button>
+            </div>
+            <div class="cart-modal__body">
+                <div class="cart-items" id="cartItems">
+                    <div class="cart-empty">
+                        <p class="cart-empty__text">Ваша корзина пуста</p>
+                        <a href="gallery.html" class="btn btn--primary">Перейти в каталог</a>
+                    </div>
+                </div>
+            </div>
+            <div class="cart-modal__footer" id="cartFooter" style="display: none;">
+                <div class="cart-total">
+                    <div class="cart-total__row">
+                        <span class="cart-total__label">Товаров:</span>
+                        <span class="cart-total__value" id="cartTotalItems">0</span>
+                    </div>
+                    <div class="cart-total__row cart-total__row--main">
+                        <span class="cart-total__label">Итого:</span>
+                        <span class="cart-total__price" id="cartTotalPrice">0 ₽</span>
+                    </div>
+                </div>
+                <div class="cart-modal__actions">
+                    <button class="btn btn--secondary" id="clearCartBtn">Очистить корзину</button>
+                    <a href="order.html" class="btn btn--primary">Оформить заказ</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/products-data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Форма заказа товара">
+    <title>Оформление заказа - TechZone</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&family=Righteous&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background Elements -->
+    <div class="animated-background">
+        <div class="floating-circle circle-1"></div>
+        <div class="floating-circle circle-2"></div>
+        <div class="floating-circle circle-3"></div>
+        <div class="floating-circle circle-4"></div>
+        <div class="animated-line line-1"></div>
+        <div class="animated-line line-2"></div>
+        <div class="animated-line line-3"></div>
+        <div class="stars-container"></div>
+    </div>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="header__logo">
+                    <a href="index.html" class="logo">
+                        <span class="logo__text">TechZone</span>
+                    </a>
+                </div>
+                <nav class="header__nav">
+                    <ul class="nav__list">
+                        <li class="nav__item"><a href="index.html" class="nav__link">Главная</a></li>
+                        <li class="nav__item"><a href="gallery.html" class="nav__link">Каталог</a></li>
+                        <li class="nav__item"><a href="product.html" class="nav__link">Товары</a></li>
+                        <li class="nav__item"><a href="order.html" class="nav__link nav__link--active">Заказ</a></li>
+                    </ul>
+                </nav>
+                <button class="header__cart" aria-label="Корзина">
+                    <span class="cart__icon">🛒</span>
+                    <span class="cart__count">0</span>
+                </button>
+                <button class="header__menu-toggle" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Order Form -->
+    <main class="order-page">
+        <div class="container">
+            <h1 class="page-title">Оформление заказа</h1>
+            <form class="order-form" id="orderForm" novalidate>
+                <!-- Personal Data Section -->
+                <section class="form-section">
+                    <h2 class="form-section__title">Личные данные</h2>
+                    <div class="form-group">
+                        <label for="firstName" class="form-label">Имя <span class="required">*</span></label>
+                        <input type="text" id="firstName" name="firstName" class="form-input" required>
+                        <span class="form-error" id="firstNameError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName" class="form-label">Фамилия <span class="required">*</span></label>
+                        <input type="text" id="lastName" name="lastName" class="form-input" required>
+                        <span class="form-error" id="lastNameError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" class="form-input" required>
+                        <span class="form-error" id="emailError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone" class="form-label">Телефон <span class="required">*</span></label>
+                        <input type="tel" id="phone" name="phone" class="form-input" placeholder="+7 (999) 123-45-67" required>
+                        <span class="form-error" id="phoneError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="password" class="form-label">Пароль (для создания аккаунта) <span class="required">*</span></label>
+                        <input type="password" id="password" name="password" class="form-input" minlength="6" required>
+                        <span class="form-error" id="passwordError"></span>
+                        <small class="form-hint">Минимум 6 символов</small>
+                    </div>
+                </section>
+
+                <!-- Order Items Section -->
+                <section class="form-section">
+                    <h2 class="form-section__title">Товары в заказе</h2>
+                    <div id="orderItemsContainer" class="order-items-container">
+                        <div class="order-empty" id="orderEmpty">
+                            <p class="order-empty__text">Ваша корзина пуста</p>
+                            <a href="gallery.html" class="btn btn--primary">Перейти в каталог</a>
+                        </div>
+                        <div class="order-items-list" id="orderItemsList" style="display: none;"></div>
+                        <div class="order-total" id="orderTotal" style="display: none;">
+                            <div class="order-total__row">
+                                <span class="order-total__label">Товаров:</span>
+                                <span class="order-total__value" id="orderTotalItems">0</span>
+                            </div>
+                            <div class="order-total__row order-total__row--main">
+                                <span class="order-total__label">Итого:</span>
+                                <span class="order-total__price" id="orderTotalPrice">0 ₽</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Delivery Section -->
+                <section class="form-section">
+                    <h2 class="form-section__title">Способ доставки</h2>
+                    <div class="form-group">
+                        <label class="form-label">Выберите способ <span class="required">*</span></label>
+                        <div class="form-radio-group">
+                            <label class="form-radio">
+                                <input type="radio" name="delivery" value="pickup" required>
+                                <span>Самовывоз из магазина</span>
+                            </label>
+                            <label class="form-radio">
+                                <input type="radio" name="delivery" value="courier" required>
+                                <span>Курьерская доставка</span>
+                            </label>
+                            <label class="form-radio">
+                                <input type="radio" name="delivery" value="post" required>
+                                <span>Почта России</span>
+                            </label>
+                        </div>
+                        <span class="form-error" id="deliveryError"></span>
+                    </div>
+
+                    <!-- Dynamic Address Fields -->
+                    <div class="form-group" id="addressGroup" style="display: none;">
+                        <label for="address" class="form-label">Адрес доставки <span class="required">*</span></label>
+                        <input type="text" id="address" name="address" class="form-input">
+                        <span class="form-error" id="addressError"></span>
+                    </div>
+                    <div class="form-group" id="cityGroup" style="display: none;">
+                        <label for="city" class="form-label">Город <span class="required">*</span></label>
+                        <input type="text" id="city" name="city" class="form-input">
+                        <span class="form-error" id="cityError"></span>
+                    </div>
+                    <div class="form-group" id="postalCodeGroup" style="display: none;">
+                        <label for="postalCode" class="form-label">Почтовый индекс <span class="required">*</span></label>
+                        <input type="text" id="postalCode" name="postalCode" class="form-input" pattern="[0-9]{6}">
+                        <span class="form-error" id="postalCodeError"></span>
+                    </div>
+                </section>
+
+                <!-- Additional Services -->
+                <section class="form-section">
+                    <h2 class="form-section__title">Дополнительные услуги</h2>
+                    <div class="form-group">
+                        <label class="form-label">Добавить сертификат</label>
+                        <div id="certificatesContainer">
+                            <div class="certificate-item">
+                                <input type="text" name="certificate[]" class="form-input" placeholder="Номер сертификата">
+                                <button type="button" class="btn btn--remove" data-action="remove-certificate">Удалить</button>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn--secondary" id="addCertificateBtn">Добавить еще один сертификат</button>
+                    </div>
+                </section>
+
+                <!-- Comment Section -->
+                <section class="form-section">
+                    <h2 class="form-section__title">Комментарий к заказу</h2>
+                    <div class="form-group">
+                        <label for="comment" class="form-label">Ваш комментарий</label>
+                        <textarea id="comment" name="comment" class="form-textarea" rows="4" placeholder="Укажите особые пожелания к заказу..."></textarea>
+                    </div>
+                </section>
+
+                <!-- File Upload Section -->
+                <section class="form-section">
+                    <h2 class="form-section__title">Прикрепить файл</h2>
+                    <div class="form-group">
+                        <label for="file" class="form-label">Загрузить документ (опционально)</label>
+                        <div class="file-upload-wrapper">
+                            <input type="file" id="file" name="file" class="form-file" accept=".pdf,.jpg,.jpeg,.png">
+                            <label for="file" class="file-upload-label">
+                                <span class="file-upload-icon">📎</span>
+                                <span class="file-upload-text">Выберите файл</span>
+                                <span class="file-upload-browse">Обзор</span>
+                            </label>
+                            <div class="file-upload-name" id="fileName">Файл не выбран</div>
+                        </div>
+                        <span class="form-error" id="fileError"></span>
+                        <small class="form-hint">Максимальный размер файла: 5 МБ. Форматы: PDF, JPG, PNG</small>
+                    </div>
+                </section>
+
+                <!-- Submit Button -->
+                <div class="form-actions">
+                    <button type="submit" class="btn btn--primary btn--large">Отправить заказ</button>
+                    <button type="reset" class="btn btn--secondary btn--large">Очистить форму</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Modal Confirmation -->
+    <div class="modal" id="confirmationModal">
+        <div class="modal__overlay"></div>
+        <div class="modal__content">
+            <button class="modal__close" aria-label="Закрыть">&times;</button>
+            <div class="modal__body">
+                <h2 class="modal__title">Товар отправлен!</h2>
+                <p class="modal__text">Спасибо за ваш заказ. Товар отправлен и будет доставлен в ближайшее время.</p>
+                <div class="modal__actions">
+                    <button class="btn btn--primary" id="modalOkBtn">ОК</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h3 class="footer__title">О магазине</h3>
+                    <p class="footer__text">TechZone - ваш надежный партнер в мире электроники с 2012 года.</p>
+                </div>
+                <div class="footer__section">
+                    <h3 class="footer__title">Контакты</h3>
+                    <p class="footer__text">Телефон: +7 (495) 987-65-43</p>
+                    <p class="footer__text">Email: info@techzone.ru</p>
+                </div>
+                <div class="footer__section">
+                    <h3 class="footer__title">Полезные ссылки</h3>
+                    <ul class="footer__links">
+                        <li><a href="#" class="footer__link">Доставка и оплата</a></li>
+                        <li><a href="#" class="footer__link">Гарантия</a></li>
+                        <li><a href="#" class="footer__link">Возврат товара</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p class="footer__copyright">&copy; 2025 TechZone. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-modal__overlay"></div>
+        <div class="cart-modal__content">
+            <div class="cart-modal__header">
+                <h2 class="cart-modal__title">Корзина</h2>
+                <button class="cart-modal__close" aria-label="Закрыть">&times;</button>
+            </div>
+            <div class="cart-modal__body">
+                <div class="cart-items" id="cartItems">
+                    <div class="cart-empty">
+                        <p class="cart-empty__text">Ваша корзина пуста</p>
+                        <a href="gallery.html" class="btn btn--primary">Перейти в каталог</a>
+                    </div>
+                </div>
+            </div>
+            <div class="cart-modal__footer" id="cartFooter" style="display: none;">
+                <div class="cart-total">
+                    <div class="cart-total__row">
+                        <span class="cart-total__label">Товаров:</span>
+                        <span class="cart-total__value" id="cartTotalItems">0</span>
+                    </div>
+                    <div class="cart-total__row cart-total__row--main">
+                        <span class="cart-total__label">Итого:</span>
+                        <span class="cart-total__price" id="cartTotalPrice">0 ₽</span>
+                    </div>
+                </div>
+                <div class="cart-modal__actions">
+                    <button class="btn btn--secondary" id="clearCartBtn">Очистить корзину</button>
+                    <a href="order.html" class="btn btn--primary">Оформить заказ</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/products-data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/order.js"></script>
+</body>
+</html>
+

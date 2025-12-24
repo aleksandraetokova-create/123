@@ -1,0 +1,19 @@
+# Установка обработки файлов для Git
+* text=auto
+
+# Нормализация окончаний строк для Windows
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+
+# Бинарные файлы
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.svg binary
+

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Страница товара - Смартфон Premium">
+    <title>Смартфон Premium - TechZone</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&family=Righteous&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background Elements -->
+    <div class="animated-background">
+        <div class="floating-circle circle-1"></div>
+        <div class="floating-circle circle-2"></div>
+        <div class="floating-circle circle-3"></div>
+        <div class="floating-circle circle-4"></div>
+        <div class="animated-line line-1"></div>
+        <div class="animated-line line-2"></div>
+        <div class="animated-line line-3"></div>
+        <div class="stars-container"></div>
+    </div>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="header__logo">
+                    <a href="index.html" class="logo">
+                        <span class="logo__text">TechZone</span>
+                    </a>
+                </div>
+                <nav class="header__nav">
+                    <ul class="nav__list">
+                        <li class="nav__item"><a href="index.html" class="nav__link">Главная</a></li>
+                        <li class="nav__item"><a href="gallery.html" class="nav__link">Каталог</a></li>
+                        <li class="nav__item"><a href="product.html" class="nav__link nav__link--active">Товары</a></li>
+                        <li class="nav__item"><a href="order.html" class="nav__link">Заказ</a></li>
+                    </ul>
+                </nav>
+                <button class="header__cart" aria-label="Корзина">
+                    <span class="cart__icon">🛒</span>
+                    <span class="cart__count">0</span>
+                </button>
+                <button class="header__menu-toggle" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Product Page -->
+    <main class="product-page">
+        <div class="container">
+            <div class="product-page__content">
+                <!-- Product Images -->
+                <!-- 
+                    ИНСТРУКЦИЯ: Чтобы добавить свои изображения:
+                    1. Поместите изображения в папку images/products/
+                    2. Добавьте миниатюру в блок .product-image__thumbnails
+                    3. Первая миниатюра должна иметь класс "active"
+                    4. Укажите путь к изображению в атрибуте src и data-image
+                    5. Укажите описание в атрибуте alt
+                    
+                    Пример добавления нового изображения:
+                    <img src="images/products/ваше-изображение.jpg" alt="Описание" class="thumbnail" data-image="images/products/ваше-изображение.jpg">
+                -->
+                <div class="product-page__images">
+                    <div class="product-image__main">
+                        <!-- 
+                            Основное изображение (автоматически обновляется при клике на миниатюру)
+                            
+                            ВАРИАНТ 1: Добавьте изображение вручную (приоритет над JavaScript)
+                            <img src="images/products/ваше-изображение.jpg" alt="Название товара" id="mainImage">
+                            
+                            ВАРИАНТ 2: Оставьте пустым - JavaScript загрузит из products-data.js
+                        -->
+                        <img src="" alt="" id="mainImage">
+                    </div>
+                    <div class="product-image__thumbnails" id="productThumbnails">
+                        <!-- 
+                            ============================================
+                            ДОБАВЛЕНИЕ ИЗОБРАЖЕНИЙ ВРУЧНУЮ В HTML
+                            ============================================
+                            
+                            Вы можете добавить свои изображения прямо здесь в HTML.
+                            Если изображения есть в HTML, они будут использованы.
+                            Если нет - JavaScript загрузит из products-data.js
+                            
+                            ПРИМЕР ДОБАВЛЕНИЯ (раскомментируйте и замените пути):
+                        -->    
+                        <img src="images/products/apple-iphone-17-pro-max.png" alt="Вид спереди" class="thumbnail active" data-image="images/products/apple-iphone-17-pro-max.png">
+                        <img src="images/products/iphone2.png" alt="Вид сбоку" class="thumbnail" data-image="images/products/iphone2.png">
+                        <img src="images/products/iphone-3.png" alt="Вид сзади" class="thumbnail" data-image="images/products/iphone-3.png">
+                        <!--
+                            ВАЖНО:
+                            - Первое изображение должно иметь class="thumbnail active"
+                            - Остальные: class="thumbnail"
+                            - Укажите путь в src и data-image (можно одинаковый)
+                            - Добавьте описание в alt
+                            - Форматы: только .jpg, .jpeg, .png
+                            
+                            ШАБЛОН ДЛЯ КОПИРОВАНИЯ:
+                            
+                        <img src="ВАШ_ПУТЬ/к_изображению.jpg" alt="Описание" class="thumbnail active" data-image="ВАШ_ПУТЬ/к_изображению.jpg">
+                        -->
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="product-page__info">
+                    <h1 class="product-page__title">Смартфон Premium</h1>
+                    <div class="product-page__rating">
+                        <span class="rating__stars">★★★★★</span>
+                        <span class="rating__count">(127 отзывов)</span>
+                    </div>
+                    <div class="product-page__price">
+                        <span class="price__current">29 990 ₽</span>
+                        <span class="price__old">34 990 ₽</span>
+                    </div>
+                    <div class="product-page__description">
+                        <h3>Описание</h3>
+                        <p>Мощный смартфон с передовыми технологиями. Оснащен процессором последнего поколения, 
+                        тройной камерой с оптической стабилизацией и батареей на весь день. Дисплей Super AMOLED 
+                        с разрешением Full HD+ обеспечивает яркое и четкое изображение.</p>
+                        <ul class="product-page__specs">
+                            <li>Экран: 6.7" Super AMOLED</li>
+                            <li>Процессор: Octa-core 2.8 GHz</li>
+                            <li>Память: 128 GB + 8 GB RAM</li>
+                            <li>Камера: 64 МП + 12 МП + 8 МП</li>
+                            <li>Батарея: 5000 мАч</li>
+                            <li>ОС: Android 13</li>
+                        </ul>
+                    </div>
+
+                    <!-- Quantity Counter -->
+                    <div class="product-page__quantity">
+                        <label for="quantity">Количество:</label>
+                        <div class="quantity-counter">
+                            <button class="quantity-counter__btn" data-action="decrease">-</button>
+                            <input type="number" id="quantity" class="quantity-counter__input" value="1" min="1" max="10">
+                            <button class="quantity-counter__btn" data-action="increase">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Add to Cart -->
+                    <div class="product-page__actions">
+                        <button class="btn btn--primary btn--large">Добавить в корзину</button>
+                        <button class="btn btn--secondary btn--large">Купить в один клик</button>
+                    </div>
+
+                    <!-- Additional Info -->
+                    <div class="product-page__additional">
+                        <div class="additional__item">
+                            <span class="additional__icon">🚚</span>
+                            <span>Бесплатная доставка при заказе от 5000 ₽</span>
+                        </div>
+                        <div class="additional__item">
+                            <span class="additional__icon">🛡️</span>
+                            <span>Гарантия 12 месяцев</span>
+                        </div>
+                        <div class="additional__item">
+                            <span class="additional__icon">↩️</span>
+                            <span>Возврат в течение 14 дней</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h3 class="footer__title">О магазине</h3>
+                    <p class="footer__text">TechZone - ваш надежный партнер в мире электроники с 2012 года.</p>
+                </div>
+                <div class="footer__section">
+                    <h3 class="footer__title">Контакты</h3>
+                    <p class="footer__text">Телефон: +7 (495) 987-65-43</p>
+                    <p class="footer__text">Email: info@techzone.ru</p>
+                </div>
+                <div class="footer__section">
+                    <h3 class="footer__title">Полезные ссылки</h3>
+                    <ul class="footer__links">
+                        <li><a href="#" class="footer__link">Доставка и оплата</a></li>
+                        <li><a href="#" class="footer__link">Гарантия</a></li>
+                        <li><a href="#" class="footer__link">Возврат товара</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p class="footer__copyright">&copy; 2025 TechZone. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-modal__overlay"></div>
+        <div class="cart-modal__content">
+            <div class="cart-modal__header">
+                <h2 class="cart-modal__title">Корзина</h2>
+                <button class="cart-modal__close" aria-label="Закрыть">&times;</button>
+            </div>
+            <div class="cart-modal__body">
+                <div class="cart-items" id="cartItems">
+                    <div class="cart-empty">
+                        <p class="cart-empty__text">Ваша корзина пуста</p>
+                        <a href="gallery.html" class="btn btn--primary">Перейти в каталог</a>
+                    </div>
+                </div>
+            </div>
+            <div class="cart-modal__footer" id="cartFooter" style="display: none;">
+                <div class="cart-total">
+                    <div class="cart-total__row">
+                        <span class="cart-total__label">Товаров:</span>
+                        <span class="cart-total__value" id="cartTotalItems">0</span>
+                    </div>
+                    <div class="cart-total__row cart-total__row--main">
+                        <span class="cart-total__label">Итого:</span>
+                        <span class="cart-total__price" id="cartTotalPrice">0 ₽</span>
+                    </div>
+                </div>
+                <div class="cart-modal__actions">
+                    <button class="btn btn--secondary" id="clearCartBtn">Очистить корзину</button>
+                    <a href="order.html" class="btn btn--primary">Оформить заказ</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/products-data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/product.js"></script>
+    <script src="js/product-loader.js"></script>
+</body>
+</html>
+
